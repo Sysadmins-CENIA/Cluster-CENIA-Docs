@@ -23,9 +23,9 @@ Usa un script como el siguiente para lanzar el servidor. Está disponible en la 
 #SBATCH --ntasks=1                     # Correr una sola tarea
 #SBATCH --cpus-per-task=4              # Número de CPUs (threads) para el notebook
 #SBATCH --mem=8gb                      # Memoria reservada para el trabajo
-#SBATCH --partition=ialab-low          # Partición donde correr el trabajo
-#SBATCH --account=default-account      # Account del clúster
-#SBATCH --qos=regular                  # Cola de trabajo del clúster (puede ser regular o debug, según necesidad)
+#SBATCH --partition=cenia         # Partición: varía según tu proyecto (cenia, lascar o ranokau)
+#SBATCH --account=default-account # Account: varía según tu proyecto (default-account, latamgpt o project-translator)
+#SBATCH --qos=regular             # QoS: varía según tu proyecto (ej. debug, regular, lascar-unlimit o ranokau-unlimit)
 #SBATCH --nodelist=<node>              # Nodo donde correr el trabajo
 #SBATCH --output=slurm/logs/%x_%j.log  # Nombre del output (%x=nombre del trabajo, %j=ID del trabajo)
 #SBATCH --time=8:00:00                 # Tiempo limite del trabajo. Importante definirlo para no
@@ -43,7 +43,7 @@ PORT=<port>
 echo "Iniciando servidor de notebooks"
 echo ""
 echo "Para conectarte, ejecuta en tu máquina local:"
-echo "  ssh -L localhost:8888:$(hostname):${PORT} <usuario>@kraken.ing.puc.cl"
+echo "  ssh -L localhost:8888:$(hostname):${PORT} ahsoka"
 echo "Luego abre http://localhost:8888 en tu navegador."
 echo "El token de acceso aparece más abajo en este mismo log."
 echo ""
@@ -53,6 +53,9 @@ jupyter notebook --no-browser --ip="*" --port=${PORT}
 echo "Trabajo $SLURM_JOBID finalizado"
 date
 ```
+
+!!! note "Partición, account y QoS según tu pertenencia"
+    Los valores de `--partition`, `--account` y `--qos` de este ejemplo varían según tu proyecto (LatamGPT, Traductor u otro). Revisa cuáles te corresponden en [Políticas de SLURM](slurm_policies.md).
 
 Antes de enviarlo, reemplaza los valores entre `<>`:
 
@@ -78,7 +81,7 @@ sbatch run-notebook-server.sh
 Con el servidor corriendo, abre una **nueva terminal en tu computador** y crea el túnel SSH:
 
 ```bash
-ssh -L localhost:8888:<node>:<port> <usuario>@kraken.ing.puc.cl
+ssh -L localhost:8888:<node>:<port> ahsoka
 ```
 
 Donde:

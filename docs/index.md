@@ -1,16 +1,16 @@
 # Introducción
 
-Bienvenid@ a la documentación del **Clúster CENIA** de CENIA. (esto es de prueba)
+Bienvenid@ a la documentación del **Clúster CENIA**.
 
 Aquí encontrarás toda la información necesaria para acceder y hacer uso eficiente de los recursos computacionales disponibles: desde el proceso de registro hasta las guías de uso de SLURM, pasando por las políticas de almacenamiento, las buenas prácticas del clúster y tutoriales.
 
 ## ¿Qué es el clúster?
 
-El clúster IALab es un conjunto de servidores diseñado para ejecutar cargas de trabajo computacionalmente exigentes de forma eficiente. Permite que múltiples usuarios trabajen en paralelo, con acceso a GPUs, CPUs y memoria de alto rendimiento.
+El clúster CENIA es un conjunto de servidores diseñado para ejecutar cargas de trabajo computacionalmente exigentes de forma eficiente. Permite que múltiples usuarios trabajen en paralelo, con acceso a GPUs, CPUs y memoria de alto rendimiento.
 
 ## Canales de comunicación y soporte
 
-**Canal de Telegram — Cluster IALab**
+**Canal de Telegram — Cluster CENIA**
 
 El medio principal de comunicación del clúster es el canal de Telegram.
 

@@ -1,8 +1,8 @@
 # Primeros Pasos / Registro
 
-## Solicitar acceso al clúster IALab
+## Solicitar acceso al clúster CENIA
 
-Para obtener acceso al clúster IALab debes completar el siguiente formulario de registro:
+Para obtener acceso al clúster CENIA debes completar el siguiente formulario de registro:
 
 [Formulario de Registro](https://bit.ly/registroClusterIALab){ .md-button }
 
@@ -10,10 +10,10 @@ Una vez procesada tu solicitud, recibirás tu usuario para acceder al cluster.
 
 ## Primera conexión al clúster
 
-El nodo de entrada del clúster es **Kraken**. Para conectarte, abre una terminal y ejecuta:
+El nodo de entrada del clúster es **Ahsoka**. Para conectarte, abre una terminal y ejecuta:
 
 ```bash
-ssh <usuario>@kraken.ing.puc.cl -p 33052
+ssh ahsoka
 ```
 
 Reemplaza `<usuario>` con el nombre de usuario que recibiste.

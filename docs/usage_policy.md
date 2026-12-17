@@ -1,6 +1,6 @@
 # Generalidades
 
-- El cluster está destinado exclusivamente a actividades de investigación y desarrollo en el marco del IALab. Está prohibido el uso del cluster para actividades de cursos y personales, de cualquier tipo, que no sean de investigación amparadas por algún supervisor.
+- El cluster está destinado exclusivamente a actividades de investigación y desarrollo en el marco de CENIA. Está prohibido el uso del cluster para actividades de cursos y personales, de cualquier tipo, que no sean de investigación amparadas por algún supervisor.
 - El uso del cluster debe priorizar la eficiencia en el consumo de recursos y la equidad entre los usuarios.
 - No se deben ejecutar experimentos innecesarios que consuman recursos sin propósito justificado.
 - Cada usuario es responsable de sus datos y código. Se recomienda realizar copias de seguridad de la información crítica en un sistema externo.
@@ -10,7 +10,7 @@
 - Cada cuenta creada en el cluster estará asociada a un investigador/profesor de aquí en adelante Supervisor. Una vez por semestre se enviará al Supervisor asociado una lista con las cuentas asociadas a él para verificar si deben seguir vigentes por el próximo semestre.
 - Existirá un plazo de 14 días para responder. Si en ese plazo no hay respuestas, todas las cuentas asociadas al Supervisor serán bloqueadas hasta recibir la respuesta del status de cada una de las cuentas.
 - No pueden haber cuentas que no estén asociadas a un Supervisor.
-- Sólo pueden ser Supervisores: investigadores de CENIA, profesores del DCC UC y administradores del Cluster.
+- Sólo pueden ser Supervisores: investigadores de CENIA y administradores del Cluster.
 
 # Responsabilidades de los Supervisores
 
@@ -18,11 +18,11 @@
 
 # Acceso al Cluster
 
-- No se deben ejecutar procesos complejos que consuman recursos de cómputo en el nodo de inicio de sesión (kraken). Este nodo es un recurso compartido disponible para admitir clústeres de E/S externos, así como la compilación básica y la interacción con el administrador de recursos. Los usuarios que incumplan esta política estarán sujetos a penalizaciones.
+- No se deben ejecutar procesos complejos que consuman recursos de cómputo en el nodo de inicio de sesión (ahsoka). Este nodo es un recurso compartido disponible para admitir clústeres de E/S externos, así como la compilación básica y la interacción con el administrador de recursos. Los usuarios que incumplan esta política estarán sujetos a penalizaciones.
 
 # Uso de Almacenamiento
 
-- Los usuarios del cluster IALAB tienen acceso a ciertos tipos de almacenamiento con cuotas máximas de uso:
+- Los usuarios del clúster CENIA tienen acceso a ciertos tipos de almacenamiento con cuotas máximas de uso:
   - **Home**: almacenamiento pequeño y personal. Pensado para guardar código y ambientes virtuales. Cuota de 50 GB por usuario.
   - **Workspaces**: almacenamiento de alta velocidad temporal y particular a cada nodo. Los datos de entrenamiento leídos por un experimento deben ser almacenados en este tipo de almacenamiento.Cuota de 200 GB máximo por usuario.
   - **Archive**: Almacenamiento a largo plazo para resultados importantes como Resultados finales, datos de publicaciones, backups importantes

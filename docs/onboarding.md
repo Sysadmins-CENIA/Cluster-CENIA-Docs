@@ -4,7 +4,7 @@
 
 Para obtener acceso al clúster CENIA debes completar el siguiente formulario de registro:
 
-[Formulario de Registro](https://bit.ly/registroClusterIALab){ .md-button }
+[Formulario de Registro](https://forms.gle/4EBHgjneacJcb52aA){ .md-button }
 
 Una vez procesada tu solicitud, recibirás tu usuario para acceder al cluster.
 

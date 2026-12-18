@@ -4,7 +4,7 @@ En esta página encontrarás scripts de ejemplo que puedes usar como punto de pa
 
 Todos los ejemplos asumen que tu programa se ejecuta con `python main.py`; reemplaza ese comando por el de tu propio código. Para enviar cualquiera de estos scripts al clúster, guárdalo en un archivo (por ejemplo `job.sh`) y ejecútalo con `sbatch job.sh`.
 
-También están disponibles en la carpeta [samples](https://github.com/Sysadmins-CENIA/Cluster-IALab-Docs/tree/main/assets/samples) del repositorio.
+También están disponibles en la carpeta [samples](https://github.com/Sysadmins-CENIA/Cluster-CENIA-Docs/tree/main/assets/samples) del repositorio.
 
 ## Un proceso
 

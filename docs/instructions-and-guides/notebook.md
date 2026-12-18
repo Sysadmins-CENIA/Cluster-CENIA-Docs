@@ -13,7 +13,7 @@ El flujo tiene tres pasos:
 
 ## 1. Enviar el servidor de notebooks
 
-Usa un script como el siguiente para lanzar el servidor. Está disponible en la carpeta [samples](https://github.com/Sysadmins-CENIA/Cluster-IALab-Docs/tree/main/assets/samples/notebook) del repositorio.
+Usa un script como el siguiente para lanzar el servidor. Está disponible en la carpeta [samples](https://github.com/Sysadmins-CENIA/Cluster-CENIA-Docs/tree/main/assets/samples/notebook) del repositorio.
 
 ```bash
 #!/bin/bash

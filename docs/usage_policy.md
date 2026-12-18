@@ -25,9 +25,7 @@
 - Los usuarios del clúster CENIA tienen acceso a ciertos tipos de almacenamiento con cuotas máximas de uso:
   - **Home**: almacenamiento pequeño y personal. Pensado para guardar código y ambientes virtuales. Cuota de 50 GB por usuario.
   - **Workspaces**: almacenamiento de alta velocidad temporal y particular a cada nodo. Los datos de entrenamiento leídos por un experimento deben ser almacenados en este tipo de almacenamiento.Cuota de 200 GB máximo por usuario.
-  - **Archive**: Almacenamiento a largo plazo para resultados importantes como Resultados finales, datos de publicaciones, backups importantes
-                 Accesible a través del directorio **archive** en el home. Cuota de 200 GB máximo por usuario.
-  - **Scratch**:Almacenamiento temporal para resultados intermedios como Salidas de jobs que necesitan almacenamiento a corto plazo, se debe limpiar regularmente. Accesible a través del directorio **scratch** en el home. Cuota de 500 GB máximo por usuario.
+  - **Scratch**:Almacenamiento temporal para resultados intermedios como Salidas de jobs que necesitan almacenamiento a corto plazo, se debe limpiar regularmente. Accesible a través del directorio **scratch** en el home. Cuota de 50 GB máximo por usuario.
   - Estas directrices de almacenamiento son claves para el buen funcionamiento del cluster, por lo que se harán cumplir estrictamente.
 - Se puede solicitar un aumento temporal en la cuota de almacenamiento. Éste durará por un semestre o a discreción del equipo de administración si es que existen requisitos de almacenamiento de otros usuarios. Al final del semestre se consultará con el usuario si sigue requiriendo el espacio. En caso de no responder en 14 días, se asumirá que la cuota no es necesaria y se revertirá a la cuota por defecto.
 - Sólo se deben almacenar datos relevantes para proyectos activos.

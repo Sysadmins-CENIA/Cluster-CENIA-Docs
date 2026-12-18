@@ -1,7 +1,7 @@
 # Roadmap de la documentación
 
 Este documento lista las páginas y temas que se planea incorporar a la
-documentación del **Clúster IALab**. Sirve como referencia para priorizar el
+documentación del **Clúster CENIA**. Sirve como referencia para priorizar el
 trabajo pendiente; no describe funcionalidades ya disponibles.
 
 ## Pendientes confirmados

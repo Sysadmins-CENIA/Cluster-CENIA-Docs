@@ -53,10 +53,11 @@ Para recibir por correo un resumen de rendimiento **cada vez que termine un trab
 #SBATCH --job-name=mi_job
 #SBATCH --mem=8G
 #SBATCH --time=01:00:00
-#SBATCH --comment="Prueba de diagnóstico HIP/ROCm"
-#SBATCH --partition=ialab-high-unlimit
-#SBATCH --qos=debug
-#SBATCH --nodelist=antuco
+#SBATCH --comment="Prueba de diagnóstico"
+#SBATCH --partition=cenia # Partición: varía según tu proyecto (cenia, lascar o ranokau)
+#SBATCH --account=default-account # Account: varía según tu proyecto (default-account, latamgpt o project-translator)
+#SBATCH --qos=regular               # QoS: varía según tu proyecto (ej. debug, regular, lascar-unlimit o ranokau-unlimit)
+#SBATCH --nodelist=lascar
 #SBATCH --gres=gpu:1
 #SBATCH --output="resultado_%j.log"
 
@@ -64,6 +65,9 @@ Para recibir por correo un resumen de rendimiento **cada vez que termine un trab
 
 python train.py
 ```
+
+!!! note "Partición, account y QoS según tu pertenencia"
+    Los valores de `--partition`, `--account` y `--qos` de este ejemplo varían según tu proyecto (LatamGPT, Traductor u otro). Revisa cuáles te corresponden en [Políticas de SLURM](slurm_policies.md).
 
 Para `sbatch`, `#SENDJOBREPORT` es un comentario, así que no cambia en nada la ejecución de tu trabajo. Al terminar, el clúster la busca en tu script y, si la encuentra, te envía el reporte.
 

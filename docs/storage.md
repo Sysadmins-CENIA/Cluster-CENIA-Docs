@@ -7,7 +7,7 @@ Este cluster proporciona múltiples opciones de almacenamiento con diferentes ca
 | Ruta | Variable de Entorno | Rendimiento | Uso | Cuota |
 |------|---------------------|-------------|-----|-------|
 | `/home/<username>/` | `$HOME` | Bajo | Código + Entornos | 50GB |
-| `/scratch-<nodename>/<username>/` | `$SCRATCH` | Bajo | Resultados temporales | 500GB |
+| `/scratch-<nodename>/<username>/` | `$SCRATCH` | Bajo | Resultados temporales | 50GB |
 | `/workspace/users/<username>/` | `$WORKSPACE` | Alto | Disco de alta velocidad para datos y resultados de jobs | 200GB |
 | `/workspace/projects/<project-name>/` | `$WORKSPACE` | Alto | Disco de alta velocidad para datos y resultados de jobs | 200GB |
 
@@ -60,7 +60,7 @@ Su ruta local en el nodo lascar sería `/workspace1`
 
 Dentro de tu directorio home encontrarás dos carpetas especiales llamadas scratch. Cada una tiene un propósito distinto y cuotas de almacenamiento diferentes:
 
-`scratch` → Espacio de trabajo temporal, con una cuota ampliada de `200 GB`.
+`scratch` → Espacio de trabajo temporal, con una cuota ampliada de `50 GB`.
 Úsalo para almacenar resultados intermedios, archivos generados durante ejecuciones de pruebas o simulaciones.
 
 ## Buenas prácticas de uso

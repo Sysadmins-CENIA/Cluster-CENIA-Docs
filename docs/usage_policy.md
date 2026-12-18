@@ -34,7 +34,13 @@
 
 # Borrado de información
 
-- La información contenida en los directorios home, scratch y archive no se borrará. Sin embargo, si por alguna razón un usuario está ocupando más espacio que el permitido por su cuota (por ejemplo, tras haber pedido una cuota mayor y luego ésta fue reducida), se le enviará un correo indicando que debe borrar información para estar bajo la cuota o debe volver a solicitar una renovación de cuota hasta una fecha especifica con la justificación de su supervisor. Si tras 14 días la violación de cuota persiste, se dará aviso al usuario y a su Supervisor de que en 7 días se borrará toda la información del usuario del directorio especifico.
+- La información contenida en los directorios home, scratch y workspace no se borrará, salvo en los casos descritos a continuación.
+- **Exceso de cuota:** si por alguna razón un usuario está ocupando más espacio que el permitido por su cuota (por ejemplo, tras haber pedido una cuota mayor y luego ésta fue reducida), se le enviará un correo indicando que debe borrar información para estar bajo la cuota o debe volver a solicitar una renovación de cuota hasta una fecha específica con la justificación de su supervisor. Si tras 14 días la violación de cuota persiste, se dará aviso al usuario y a su Supervisor de que en 7 días se borrará toda la información del usuario del directorio específico.
+- **Eliminación inmediata sin previo aviso:** el equipo de administración podrá eliminar archivos sin aviso previo cuando:
+  - su presencia comprometa el funcionamiento del clúster (por ejemplo, un disco lleno que impide ejecutar jobs o iniciar sesión);
+  - estén almacenados en ubicaciones no permitidas para ese uso (por ejemplo, datasets o pesos en el home, o datos fuera de los directorios asignados al usuario);
+  - correspondan a contenido que infrinja la sección [Generalidades](#generalidades) (uso no relacionado con investigación de CENIA).
+  En estos casos se notificará al usuario y a su Supervisor **después** de la eliminación, indicando qué se borró y el motivo.
 - Será responsabilidad del usuario asegurarse de que sus datos no sean borrados, dadas estas políticas.
 
 # Penalizaciones por Incumplimiento

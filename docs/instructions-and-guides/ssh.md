@@ -1,15 +1,10 @@
 # Uso de SSH
 
-El nodo de entrada al clúster es `kraken.ing.puc.cl`. Para conectarte usa el comando:
+El nodo de entrada al clúster es `ahsoka`. Para conectarte usa el comando:
 
 ```bash
-ssh -p 33052 <usuario>@kraken.ing.puc.cl
+ssh ahsoka
 ```
-
-**Nota:** En las siguientes instrucciones, reemplaza `<usuario>` por el nombre de usuario que solicitaste al crear tu cuenta.
-
-!!! info "¿Por qué el puerto 33052?"
-    El nodo de entrada `kraken` usa el puerto **33052** en vez del puerto SSH estándar (22), como medida de seguridad adicional para reducir el tráfico de escaneos automatizados. Este cambio de puerto **aplica solo al nodo de entrada**; los nodos de cómputo internos (a los que accedes vía `ProxyJump`, ver sección 3) mantienen el puerto 22 por defecto, ya que no están expuestos directamente a internet.
 
 !!! note "Cliente SSH"
     En Linux y macOS el cliente `ssh` ya viene instalado. En Windows puedes usarlo desde PowerShell (incluido en Windows 10 y posteriores) o desde WSL. Los comandos de esta guía son los mismos en todos los casos.
@@ -43,7 +38,7 @@ Copia tu llave **pública** al clúster. Si tu llave está en `.ssh/id_ed25519.p
 ```bash
 # Opción 1: usar ssh-copy-id (la forma más simple)
 
-ssh-copy-id -p 33052 -i ~/.ssh/id_ed25519.pub <usuario>@kraken.ing.puc.cl
+ssh-copy-id -i ~/.ssh/id_ed25519.pub <usuario>@146.155.155.88
 
 
 # Opción 2: copiar manualmente (si no tienes ssh-copy-id)
@@ -61,24 +56,23 @@ La primera vez que te conectes, `ssh-copy-id` te pedirá tu contraseña del clú
 
 ## 3. Opcional - Configuración de SSH
 
-Puedes facilitar el uso de SSH creando y editando el archivo `.ssh/config` en tu computador local. Por ejemplo, puedes definir un "alias" para conectarte sin escribir la sintaxis completa `<usuario>@kraken.ing.puc.cl`.
+Puedes facilitar el uso de SSH creando y editando el archivo `.ssh/config` en tu computador local. Por ejemplo, puedes definir un "alias" para conectarte sin escribir la sintaxis completa `<usuario>@ahsoka`.
 
 Si no existe, crea el archivo `.ssh/config` y agrega las siguientes líneas, reemplazando `<usuario>` por tu usuario del clúster:
 
 ```bash
 # Nodo de entrada
-Host kraken
-    HostName kraken.ing.puc.cl
+Host ahsoka
+    HostName 146.155.155.88
     User <usuario>
-    Port 33052
     IdentityFile ~/.ssh/id_ed25519
 
 # Con salto intermedio o proxy jump
 Host <nodo>
-    HostName <nodo> # Por ejemplo hydra
+    HostName <nodo> # Por ejemplo lascar
     User <usuario>
     IdentityFile ~/.ssh/id_ed25519
-    ProxyJump kraken
+    ProxyJump ahsoka
 ```
 
 !!! warning "`IdentityFile` apunta a la llave privada"
@@ -87,19 +81,12 @@ Host <nodo>
 Ahora puedes conectarte simplemente con:
 
 ```bash
-ssh kraken
+ssh ahsoka
 ```
 
-O puedes forzar la conexión al puerto usando:
+Esto le indica al cliente SSH que use tu llave y que `ahsoka` es una abreviación de `<usuario>@ahsoka`.
 
-```bash
-ssh -p 33052 kraken
-```
-
-
-Esto le indica al cliente SSH que use tu llave y que `kraken` es una abreviación de `<usuario>@kraken.ing.puc.cl`.
-
-Si quieres conectarte directamente a un nodo de cómputo del clúster (por ejemplo, para copiar datos con `scp` o `rsync`), puedes usar el clúster como salto intermedio. Gracias a `ProxyJump kraken`, la conexión pasa primero por el nodo de entrada y desde ahí alcanza el nodo interno.
+Si quieres conectarte directamente a un nodo de cómputo del clúster (por ejemplo, para copiar datos con `scp` o `rsync`), puedes usar el clúster como salto intermedio. Gracias a `ProxyJump ahsoka`, la conexión pasa primero por el nodo de entrada y desde ahí alcanza el nodo interno.
 
 Y puedes conectarte con:
 

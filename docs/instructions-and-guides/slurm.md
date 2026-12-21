@@ -26,7 +26,7 @@ SLURM utiliza una arquitectura tipo **controller/worker**:
 - El nodo controlador ejecuta el servicio `slurmctld`, encargado de administrar la cola y coordinar los recursos.
 - Los nodos de cómputo ejecutan el servicio `slurmd`, responsable de ejecutar las tareas asignadas.
 
-En este clúster, el controlador principal se encuentra en: `kraken.ing.puc.cl`.
+En este clúster, el controlador principal se encuentra en: `ahsoka`.
 
 ## Comandos básicos
 
@@ -48,7 +48,7 @@ Existe documentación para cada comando en la página oficial de *SLURM*. Alguno
 | `serror <jobid>` | Ver errores de un job | — |
 | `stail <jobid>` | Ver salida estándar de un job | — |
 | `sacct -u $USER` | Ver historial de trabajos | [link](https://slurm.schedmd.com/sacct.html) |
-| `seff <jobid>` | Ver eficiencia de CPU y memoria de un trabajo terminado | [link](#monitoreo-y-eficiencia-de-tus-trabajos) |
+| `seff <jobid>` | Ver eficiencia de CPU y memoria de un trabajo terminado | [link](job_monitoring.md) |
 | `sshare` | Ver asignación de FairShare | [link](https://slurm.schedmd.com/sshare.html) |
 | `sprio` | Ver prioridad de jobs | [link](https://slurm.schedmd.com/sprio.html) |
 
@@ -151,25 +151,42 @@ Cuando corres un script con `sbatch`, e.g. `sbatch script.sh`, debes indicar los
 
 ```bash
 #!/bin/bash
+# Nombre del trabajo
 #SBATCH --job-name=compile
-#SBATCH -t 0-2:00                    # tiempo maximo en el cluster (D-HH:MM)
-#SBATCH -o c_job.out                 # STDOUT
-#SBATCH -e c_job.err                 # STDERR
-#SBATCH --mail-type=END,FAIL         # notificacion cuando el trabajo termine o falle
-#SBATCH --mail-user=usuario@uc.cl    # mail donde mandar las notificaciones
-#SBATCH --chdir=/user/miusuario      # direccion del directorio de trabajo
-#
-#SBATCH --nodes 1                    # numero de nodos a usar
-#SBATCH --ntasks-per-node=24         # numero de trabajos (procesos) por nodo
-#SBATCH --cpus-per-task=1            # numero de cpus (threads) por trabajo (proceso)
-#SBATCH --partition=ialab-low        # partición donde correrá tu trabajo (proceso)
-#SBATCH --account=default-account    # account de Slurm que debes ocupar para tu trabajo (proceso)
-#SBATCH --qos=regular                # cola de trabajo que ocupará tu trabajo (puede ser regular o debug)
-#SENDJOBREPORT                       # (opcional) reporte de rendimiento por correo al terminar
+
+# Tiempo máximo en el clúster (D-HH:MM)
+#SBATCH -t 0-2:00
+
+# Salida estándar y de errores
+#SBATCH -o c_job.out
+#SBATCH -e c_job.err
+
+# Notificación por correo al terminar o fallar
+#SBATCH --mail-type=END,FAIL
+#SBATCH --mail-user=usuario@uc.cl
+
+# Directorio de trabajo
+#SBATCH --chdir=/user/miusuario
+
+# Recursos: nodos, procesos por nodo y CPUs por proceso
+#SBATCH --nodes=1
+#SBATCH --ntasks-per-node=24
+#SBATCH --cpus-per-task=1
+
+# Partición, account y cola
+#SBATCH --partition=cenia         # Partición: varía según tu proyecto (cenia, lascar o ranokau)
+#SBATCH --account=default-account # Account: varía según tu proyecto (default-account, latamgpt o project-translator)
+#SBATCH --qos=regular             # QoS: varía según tu proyecto (ej. debug, regular, lascar-unlimit o ranokau-unlimit)
+
+# (Opcional) reporte de rendimiento por correo al terminar
+#SENDJOBREPORT
 
 python main.py
 echo "Finished with job $SLURM_JOBID"
 ```
+
+!!! note "Partición, account y QoS según tu pertenencia"
+    Los valores de `--partition`, `--account` y `--qos` de este ejemplo varían según tu proyecto (LatamGPT, Traductor u otro). Revisa cuáles te corresponden en [Políticas de SLURM](slurm_policies.md).
 <a id="Backfill-callback"></a>
 !!! tip "Pide solo el tiempo que necesitas: Backfill"
     SLURM usa **Backfill**: cuando hay recursos libres mientras otros trabajos esperan,
@@ -203,7 +220,7 @@ A continuación se muestra una lista de los flags más comunes que un usuario pu
 |Uso de memoria |`#SBATCH --mem=[mem \|M\|G\|T]` o `--mem-per-cpu` |
 |Email usuario |`#SBATCH --mail-user=username@uc.cl` |
 |Notifica al usuario por evento |`#SBATCH --mail-type=ALL / BEGIN / END or FAIL` |
-|Solicitud nodo específico |`#SBATCH --nodelist=hydra` |
+|Solicitud nodo específico |`#SBATCH --nodelist=lascar` |
 |Reporte de rendimiento por correo al terminar |`#SENDJOBREPORT` (sin `#SBATCH` delante) |
 
 #### Uso de GPU
@@ -221,8 +238,8 @@ Para solicitar el uso de GPU en tu trabajo se utilizan `--gres=gpu` ó `--gres=g
 El clúster es **heterogéneo**: distintos nodos tienen distintos modelos de GPU (revisa el [Hardware del Clúster](../hardware.md)). Si tu trabajo necesita un modelo concreto, puedes pedirlo con la opción `--gres=gpu:<modelo>:N`:
 
 ```bash
-#SBATCH --gres=gpu:a40:1        # 1 GPU A40
-#SBATCH --gres=gpu:2080ti:2     # 2 GPUs RTX 2080Ti
+#SBATCH --gres=gpu:a100:1       # 1 GPU NVIDIA A100
+#SBATCH --gres=gpu:a100:2       # 2 GPUs NVIDIA A100
 ```
 
 Para ver los modelos (GRES) disponibles en cada nodo usa `sfree` o `sinfo -o "%n %G"` o `scontrol show node <node>`.

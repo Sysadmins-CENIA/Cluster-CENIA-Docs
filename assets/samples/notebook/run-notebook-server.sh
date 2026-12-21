@@ -5,7 +5,7 @@
 #SBATCH --ntasks=1                     # Correr una sola tarea
 #SBATCH --cpus-per-task=4              # Número de CPUs (threads) para el notebook
 #SBATCH --mem=8gb                      # Memoria reservada para el trabajo
-#SBATCH --partition=ialab              # Partición donde correr el trabajo
+#SBATCH --partition=cenia         # Partición: varía según tu proyecto (cenia, lascar o ranokau)
 #SBATCH --nodelist=<node>              # Nodo donde correr el trabajo
 #SBATCH --output=slurm/logs/%x_%j.log  # Nombre del output (%x=nombre del trabajo, %j=ID del trabajo)
 #SBATCH --time=8:00:00                 # Tiempo limite del trabajo. Importante definirlo para no
@@ -23,7 +23,7 @@ PORT=<port>
 echo "Iniciando servidor de notebooks"
 echo ""
 echo "Para conectarte, ejecuta en tu máquina local:"
-echo "  ssh -L localhost:8888:$(hostname):${PORT} <usuario>@kraken.ing.puc.cl"
+echo "  ssh -L localhost:8888:$(hostname):${PORT} ahsoka"
 echo "Luego abre http://localhost:8888 en tu navegador."
 echo "El token de acceso aparece más abajo en este mismo log."
 echo ""

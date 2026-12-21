@@ -111,7 +111,7 @@ Esta sección contiene soluciones rápidas a los errores, advertencias e inconve
 
 ### Error: `No space left on device` o `Disk quota exceeded`
 
-* **Causa:** Has sobrepasado tu cuota (Home: 50 GB, Scratch: 500 GB, Archive: 200 GB, Workspace local: 200 GB).
+* **Causa:** Has sobrepasado tu cuota (Home: 50 GB, Scratch: 50 GB, Workspace local: 200 GB).
 * **Solución:** Usa `ncdu` para localizar directorios pesados y limpia cachés (e.g. `pip cache purge`, `~/.cache/huggingface`).
 
 ### El entrenamiento es extremadamente lento o lanza alertas de I/O
@@ -131,7 +131,7 @@ Esta sección contiene soluciones rápidas a los errores, advertencias e inconve
     !!! note ""
         Para más información puedes revisar la sección [Compartir datos usando ACL](instructions-and-guides/acl.md).
 
-### El directorio `home`, `scratch` o `archive` en mi nodo no existe
+### El directorio `home` o `scratch` en mi nodo no existe
 
 * **Solución:** Si al ingresar a un nodo de cómputo este inicia en `/` en vez de en tu home, envía un ticket a [soporte@cenia.cl](mailto:soporte@cenia.cl) solicitando su verificación.
 

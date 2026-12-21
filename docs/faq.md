@@ -15,7 +15,7 @@ Esta sección contiene soluciones rápidas a los errores, advertencias e inconve
 * **Solución:**
     1. Verifica primero tu conexión a internet y, si corresponde, tu VPN.
     2. Solicita asistencia enviando un correo a [soporte@cenia.cl](mailto:soporte@cenia.cl) para que liberen espacio temporalmente o confirmen el estado del nodo.
-    3. Al recuperar el acceso, usa el comando `ncdu` para identificar directorios pesados (cachés, entornos virtuales) y muévelos a tu carpeta `$SCRATCH` o `$ARCHIVE`.
+    3. Al recuperar el acceso, usa el comando `ncdu` para identificar directorios pesados (cachés, entornos virtuales) y muévelos a tu carpeta `$SCRATCH`.
 
 ### Error: `Permission denied (publickey)` al intentar conectar
 
@@ -116,7 +116,7 @@ Esta sección contiene soluciones rápidas a los errores, advertencias e inconve
 
 ### El entrenamiento es extremadamente lento o lanza alertas de I/O
 
-* **Posible Causa:** Estás leyendo tu dataset directamente desde la red (`/home`, `$ARCHIVE` o `$SCRATCH`), saturando la conexión del clúster.
+* **Posible Causa:** Estás leyendo tu dataset directamente desde la red (`/home`, `$SCRATCH`), saturando la conexión del clúster.
 * **Solución:** Copia tus datos primero al disco local de alta velocidad del nodo (`workspace`) y lee/escribe temporalmente allí.
 
 ### Error: `Permission denied` en carpetas compartidas con colaboradores

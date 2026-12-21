@@ -52,11 +52,11 @@ Las filas marcadas con **(política)** son reglas del clúster y su incumplimien
 
 No hay reglas especiales para el uso de asistentes: lo que haga el asistente con tu cuenta es tu responsabilidad, y aplica la [Política de Uso](../usage_policy.md) del clúster. En particular, correr procesos fuera de SLURM y no respetar las reglas de almacenamiento tienen penalizaciones.
 
-## La skill cluster-ialab
+## La skill cluster-cenia
 
-Para Claude Code existe una *skill* (un conjunto de instrucciones) llamada `cluster-ialab`, que le enseña cómo funciona este clúster: particiones, QoS, almacenamiento, comandos propios y estas mismas reglas. Con ella, Claude escribe scripts que ya cumplen las políticas (por ejemplo, incluye `--comment` y la QoS correcta) y te avisa antes de que rompas una regla.
+Para Claude Code existe una *skill* (un conjunto de instrucciones) llamada `cluster-cenia`, que le enseña cómo funciona este clúster: particiones, QoS, almacenamiento, comandos propios y estas mismas reglas. Con ella, Claude escribe scripts que ya cumplen las políticas (por ejemplo, incluye `--comment` y la QoS correcta) y te avisa antes de que rompas una regla.
 
-No necesitas instalarla: los administradores la instalan una sola vez en Ahsoka y queda disponible para todos los usuarios. Para comprobar si ya está activa, escribe `/skills` dentro de Claude Code y busca `cluster-ialab`. La skill te ayuda a cumplir las reglas, pero no reemplaza leer esta documentación.
+No necesitas instalarla: los administradores la instalan una sola vez en Ahsoka y queda disponible para todos los usuarios. Para comprobar si ya está activa, escribe `/skills` dentro de Claude Code y busca `cluster-cenia`. La skill te ayuda a cumplir las reglas, pero no reemplaza leer esta documentación.
 
 ## Instalar Claude Code
 
